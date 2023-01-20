@@ -12,11 +12,27 @@
 
 > `void beginSlaveRX(uint8_t scl, uint8_t sda, uint8_t slaveaddress, uint32_t clock)`
 >
-> inizializes library for receiving DMX Data over I2C bus. Data can be received with read().
+> inizializes RX device for receiving DMX Data over I2C bus. Data can be received with read().
 >
 > see also:
 > `uint8_t read(uint16_t channel)`
 > Examples:
 > `SlaveRX_esp32.ino` receives data over Wire and prints it over Serial
 > 'SlaveRX_TX512_simple.ino` receives Data over WIre and transmits it through [ESP32-DMX lib](https://github.com/kokospalme/ESP32-DMX)
-> `SlaveRX_
+> `SlaveRX_TX512.ino`
+
+
+## settings over Wire
+Settings can be written directly to the RX device with `bool writeSetting(uint8_t iD, int value)`. Each setting has its own iD. Alternatively you can set Settings with dedicated functions(e.g. writeSetting_)
+###Settings [iD] [value]
+* [0][0] write Settings to EEPROM
+* [0][-1] restart RX Device `void wirteSetting_restartSlave()`
+* [0][-2] hardreset RX device (set to default settings)
+* [0][value] set Slave Address (0...127)
+* [1][value] Modes: set slavemode (-1:idle, 0:RX dmx512, 1:RX NRF24, 2:TX dmx512, 3:TX NRF24, 4: dmx512 directly to NRF24)
+* [2][0] Timeouts: get timeout for RX dmx512 (returns 0 if OK, 1 when timed out)
+* [2][1] Timeouts: get timeout for RX NRF24 (returns 0 if OK, 1 when timed out)
+* [3][value] NRF24: get noise on channel x (returns 0...255 for a channel)
+* [3][value] NRF24: set RX/TX channel x (0 ... 255)
+* [3][-1] NRF24: set RX/TX channel on Automode
+* [3][0] NRF24: get RX/TX channel (returns  0 ... 255)
