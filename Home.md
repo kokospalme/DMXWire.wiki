@@ -25,7 +25,7 @@
 ## settings over Wire
 Settings can be written directly to the RX device with `bool writeSetting(uint8_t iD, int value)`. Each setting has its own iD. Alternatively you can set Settings with dedicated functions(e.g. writeSetting_)
 ###Settings [iD] [value]
-* [0][0] write Settings to EEPROM
+* [0][128] write Settings to EEPROM
 * [0][-1] restart RX Device `void wirteSetting_restartSlave()`
 * [0][-2] hardreset RX device (set to default settings)
 * [0][value] set Slave Address (0...127)
