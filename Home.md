@@ -34,6 +34,6 @@ Settings can be written directly to the RX device with `bool writeSetting(uint8_
 * [2][value] DMX512: set FPS (25 ... 50)
 * [3][1] NRF24: get timeout for RX NRF24 (returns 0 if OK, 1 when timed out)
 * [4][value] NRF24: get noise on channel x (returns 0...255 for a channel)
-* [4][value] NRF24: set RX/TX channel x (0 ... 255)
-* [4][-1] NRF24: set RX/TX channel on Automode
-* [4][0] NRF24: get RX/TX channel (returns  0 ... 255)
+* [4][-1] NRF24: get RX/TX channel (returns  0 ... 255)
+* [5][value] NRF24: set RX/TX channel x (0 ... 255)
+* [5][-1] NRF24: set RX/TX channel on Automode
