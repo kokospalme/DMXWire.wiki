@@ -28,7 +28,7 @@ Settings can be written directly to the RX device with `bool writeSetting(uint8_
 * [0][0] write Settings to EEPROM
 * [0][-1] restart RX Device `void wirteSetting_restartSlave()`
 * [0][-2] hardreset RX device (set to default settings)
-* [1][value] Modes: set slavemode (-1:idle, 0:RX dmx512, 1:RX NRF24, 2:TX dmx512, 3:TX NRF24, 4: dmx512 directly to NRF24)
+* [1][value] Modes: set slavemode (-1:idle, 0:RX dmx512, 1:RX NRF24, 2:TX dmx512, 3:TX NRF24, 4: dmx512 directly to NRF24, 5: NRF to DMX)
 * [2][0] DMX512: get timeout for RX dmx512 (returns 0 if OK, 1 when timed out)
 * [2][value] DMX512: set FPS (25 ... 50)
 * [3][1] NRF24: get timeout for RX NRF24 (returns 0 if OK, 1 when timed out)
