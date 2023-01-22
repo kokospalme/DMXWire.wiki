@@ -24,20 +24,23 @@
 
 ## settings over Wire
 Settings can be written directly to the RX device with `bool writeSetting(uint8_t iD, int value)`. Each setting has its own iD. Alternatively you can set Settings with dedicated functions(e.g. writeSetting_)
-###Settings [iD] [value]
+###Settings [CMD0] [CMD1]
 * [0][0] write Settings to EEPROM
-* [0][-1] restart RX Device `void wirteSetting_restartSlave()`
-* [0][-2] hardreset RX device (set to default settings)
-* [1][0] io Mode: RX dmx512
-* [1][1] io Mode: RX nrf24
-* [1][2] io Mode: TX dmx512
-* [1][3] io Mode: TX nrf24
-* [1][4] io Mode: dmx512 to nrf24
-* [1][5] io Mode: nrf24 to dmx512
-* [2][0] DMX512: get timeout for RX dmx512 (returns 0 if OK, 1 when timed out)
-* [2][value] DMX512: set FPS (25 ... 50)
-* [3][1] NRF24: get timeout for RX NRF24 (returns 0 if OK, 1 when timed out)
-* [4][value] NRF24: get noise on channel x (returns 0...255 for a channel)
-* [4][-1] NRF24: get RX/TX channel (returns  0 ... 255)
-* [5][value] NRF24: set RX/TX channel x (0 ... 255)
-* [5][-1] NRF24: set RX/TX channel on Automode
+* [1][0] restart RX Device `void wirteSetting_restartSlave()`
+* [2][0] hardreset RX device (set to default settings)
+* [10][0] io Mode: TX dmx512
+* [11][0] io Mode: TX nrf24
+* [12][0] io Mode: TX dmx512
+* [13][0] io Mode: TX nrf24
+* [14][0] io Mode: dmx512 to nrf24
+* [15][0] io Mode: nrf24 to dmx512
+* [19][0] get io Mode
+* [20][0] DMX512: get timeout for RX dmx512 (returns 0 if OK, 1 when timed out)
+* [21][value] DMX512: set timeout for RX dmx512 
+* [22][value] DMX512: set FPS (25 ... 50)
+* [30][0] NRF24: get timeout for RX NRF24 (returns 0 if OK, 1 when timed out)
+* [31][0] NRF24: get timeout for RX NRF24 (returns 0 if OK, 1 when timed out)
+* [32][value] NRF24: get noise on channel x (returns 0...255 for a channel)
+* [33][value] NRF24: set RX/TX channel x (0 ... 255)
+* [33][256] NRF24: set RX/TX channel on Automode
+* [34][0] NRF24: get RX/TX channel (returns  0 ... 255)
