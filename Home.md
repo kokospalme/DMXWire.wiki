@@ -1,6 +1,12 @@
-# DMXWire Wiki
 ## API
->`void beginMasterTX(uint8_t scl, uint8_t sda, uint8_t slaveaddress, uint32_t clock)`
+```mermaid
+classDiagram
+DMXWire <|-- main : uses Dmxwire object
+
+```
+
+
+>```void beginMasterTX(uint8_t scl, uint8_t sda, uint8_t slaveaddress, uint32_t clock)```
 >
 > initalizes library for tramsmitting DMX Data over I2C bus. Once the library is initialized, the uC sends Data every x seconds (timing parameter: `DMXWIRE_INTERVAL_MS`) with help of a `Ticker` object and callback function `masterTXcallback()`
 >
