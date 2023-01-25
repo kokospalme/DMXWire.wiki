@@ -1,8 +1,12 @@
 ## API
+### Master requests DMX Data form Slave (single channel)
 ```mermaid
-classDiagram
-DMXWire <|-- main : uses Dmxwire object
-
+sequenceDiagram
+User ->> Master: initialize (start masterRx_task)
+loop config.rxFramerate_ms
+Master ->> Slave: request [3] = {}
+ Note over Master  ,Slave: Data OK, slave answeres
+end
 ```
 
 
