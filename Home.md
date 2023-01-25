@@ -1,11 +1,16 @@
-## API
-### Master requests DMX Data form Slave (single channel)
+## API Master
+### Master requests DMX Data from Slave (single channel)
 ```mermaid
 sequenceDiagram
-User ->> Master: initialize (start masterRx_task)
+Slave main.cpp ->> Slave: initialize
+main.cpp ->> Master: initialize (start masterRx_task)
 loop config.rxFramerate_ms
-Master ->> Slave: request [3] = {}
- Note over Master  ,Slave: Data OK, slave answeres
+   Master ->> Slave: request (ID, channel), 3 bytes
+   Slave ->> Master: answer (channel, value), 3 bytes
+Note over Master, Slave: data OK, slave answers
+  Master ->> Slave: request (ID, channel), 3 bytes
+  Master --> Master: timeout
+Note over Master, Slave: no answer from slave
 end
 ```
 
