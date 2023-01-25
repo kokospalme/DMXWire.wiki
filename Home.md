@@ -1,17 +1,22 @@
 ## API Master
-### Master requests DMX Data from Slave (single channel)
+### Master requests DMX Data from dmxboard-Slave (single channel)
 ```mermaid
 sequenceDiagram
-Slave main.cpp ->> Slave: initialize
+    participant Master
+    link Master: Master@ https://dashboard.contoso.com/alice
+main.cpp --> main.cpp: Initalize
+Slave --> Slave: Initalize
 main.cpp ->> Master: initialize (start masterRx_task)
+
 loop config.rxFramerate_ms
    Master ->> Slave: request (ID, channel), 3 bytes
    Slave ->> Master: answer (channel, value), 3 bytes
-Note over Master, Slave: data OK, slave answers
-  Master ->> Slave: request (ID, channel), 3 bytes
-  Master --> Master: timeout
-Note over Master, Slave: no answer from slave
+   Note over Master, Slave: data OK, slave answers
+   Master ->> Slave: request (ID, channel), 3 bytes
+   Master --> Master: timeout
+   Note over Master, Slave: no answer from slave
 end
+
 ```
 
 
