@@ -2,13 +2,15 @@
 ### Master requests DMX Data from Slave (single channel)
 ```mermaid
 sequenceDiagram
-   participant Master main.cpp
-   participant Master
-   participant Slave
-   participant Slave main.cpp
+participant Master main.cpp
+participant Master
+participant Slave
+participant Slave main.cpp
 
-   Master main.cpp ->> Master: initialize (start masterRx_task)
-   Slave main.cpp ->> Slave: initialize (execute beginSlaveRX())
+Master main.cpp ->> Master: initialize (masterRx_task())
+Slave main.cpp ->> Slave: initialize (beginSlaveRX())
+Slave main.cpp ->> Slave: Dmxwire.write(channel, value)
+
 loop config.rxFramerate_ms
    Master->> Slave: request (ID, channel), 3 bytes
    Slave ->> Master: answer (channel, value), 3 bytes
@@ -17,6 +19,9 @@ loop config.rxFramerate_ms
    Master--> Master: timeout
    Note over Master, Slave: no answer from slave
 end
+
+Master main.cpp ->> Master: Dmxwire.read(channel)
+Master ->> Master main.cpp: return value
 
 ```
 
