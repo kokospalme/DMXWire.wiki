@@ -1,8 +1,8 @@
 ---
 Projects with DMXboard functions
 ---
-’’’mermaid
+```mermaid
 flowchart LR
     id
 
-’’’
+```
