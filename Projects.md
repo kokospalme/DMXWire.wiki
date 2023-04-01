@@ -13,6 +13,7 @@ LC1main[LC1 main]
 GUIs([GUI boards])
   GUISSD1306[GUI SSD1306]
 
+
 HW --- DMXboards
    DMXboards --- DBRXTX
    DMXboards --- DBCTDMX
@@ -40,8 +41,23 @@ PRO([projects])
    RXTX([RXTX Steckdose])
    FIRE23([Firepot2023])
 
+HW([hardware])
+   DMXboards([DMX boards])
+      DBRXTX[DMXboard RXTX]
+      DBCTDMX[Cybertubes DMX board]
+   RGBXstrip([RGBX-Strip boards])
+      UFOmain[UFO main]
+      CTmain[Cybertubes main]
+   LC1main[LC1 main]
+   GUIs([GUI boards])
+      GUISSD1306[GUI SSD1306]
+
 PRO --- CT
+   CT --- DBCTDMX
+   CT --- CTmain
 PRO --- UFOS
+   UFOS --- UFOmain
+   UFOS --- DBCTDMX
 PRO --- LC1
 PRO --- GLCL
 PRO --- STRVL
