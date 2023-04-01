@@ -1,6 +1,8 @@
 ## API
 ### Master requests DMX Data from Slave (single channel)
 ```mermaid
+
+
 sequenceDiagram
 participant Master main.cpp
 participant Master
