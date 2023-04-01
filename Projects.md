@@ -1,17 +1,23 @@
----
-Projects with DMXboard functions
----
+# hardware
 ```mermaid
 flowchart TD
 
-HW[Hardware]
-DMXboards[DMX boards]
-RGBXstrip[RGBX-Strip boards]
+HW[/hardware\]
+DMXboards[/DMX boards\]
+   DBRXTX[DMXboard RXTX]
+   DBCTDMX[Cybertubes DMX board]
+RGBXstrip[/RGBX-Strip boards\]
+   UFOmain[UFO main]
+   CTmain[Cybertubes main]
 LC1main[LC1 main]
-GUIs[GUI boards]
+GUIs[/GUI boards\]
 
 HW --> DMXboards
-HW --> RGBXstrip[RGBX-Strip boards]
+   DMXboards --> DBRXTX
+   DMXboards --> DBCTDMX
+HW --> RGBXstrip
+   RGBXstrip ---> UFOmain
+   RGBXstrip ---> CTmain
 HW --> LC1main[LC1 main]
 HW --> GUIs[GUI boards]
 
